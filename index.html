@@ -59,9 +59,9 @@ small{font:11px Montserrat,sans-serif;color:#a68b62}
 </main>
 <script>
 /* SETUP: paste Supabase project URL + anon key below; see README. */
-const SUPABASE_URL = "PASTE_SUPABASE_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_HERE";
-const ADMIN_KEY = "CHANGE_THIS_ADMIN_KEY";
+const SUPABASE_URL = "https://wairofwegvwzrdfvkiuo.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_RdAPZnBzFGwXcVwLoUE4TQ_yLPwyqhZ";
+const ADMIN_KEY = "2128506";
 const options = {
  women:["Участница 1","Участница 2","Участница 3"],
  men:["Участник 1","Участник 2","Участник 3"],
@@ -69,17 +69,19 @@ const options = {
 };
 function draw(group,items){document.getElementById(group).innerHTML=items.map((v,i)=>`<label class="choice"><input required type="radio" name="${group}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-draw("women",options.women);draw("men",options.men);draw("films",options.films);
+document.getElementById("women").innerHTML='<label class="choice"><input required type="text" name="women" placeholder="Введите имя участницы" maxlength="100"></label>';
+document.getElementById("men").innerHTML='<label class="choice"><input required type="text" name="men" placeholder="Введите имя участника" maxlength="100"></label>';
+draw("films",options.films);
 const status=document.getElementById("status"),submit=document.getElementById("submit");
 function ready(){return SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.startsWith("PASTE")}
 document.getElementById("voteForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!ready()){status.textContent="Сайт пока не подключён к базе голосов. Настрой Supabase по README.";return}
- const data={women:document.querySelector('input[name="women"]:checked')?.value,men:document.querySelector('input[name="men"]:checked')?.value,film:document.querySelector('input[name="films"]:checked')?.value};
+ const data={women:document.querySelector('input[name="women"]')?.value.trim(),men:document.querySelector('input[name="men"]')?.value.trim(),film:document.querySelector('input[name="films"]:checked')?.value};
  if(!data.women||!data.men||!data.film){status.textContent="Пожалуйста, выберите вариант в каждом разделе.";return}
  if(localStorage.getItem("vgik_vote_sent")){status.textContent="С этого устройства голос уже отправлен. Спасибо!";return}
  submit.disabled=true;status.textContent="Ваш голос отправляется…";
  try{
-  const r=await fetch(SUPABASE_URL+"/rest/v1/votes",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(data)});
+  const r=await fetch(SUPABASE_URL+"/rest/v1/votes",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(data)});
   if(!r.ok)throw new Error(await r.text());
   localStorage.setItem("vgik_vote_sent","1");document.getElementById("voteForm").innerHTML='<div class="section" style="text-align:center"><div class="label">The ballot has been cast</div><h2>Ваш голос принят ✦</h2><p class="intro">Спасибо, что стали частью этой кинематографической ночи.</p></div>';
  }catch(err){status.textContent="Не удалось отправить голос. Проверьте интернет и попробуйте снова.";submit.disabled=false;console.error(err)}
@@ -88,7 +90,7 @@ document.getElementById("resultsBtn").addEventListener("click",async()=>{
  const out=document.getElementById("results");if(document.getElementById("adminKey").value!==ADMIN_KEY){out.textContent="Неверный ключ организатора.";return}
  if(!ready()){out.textContent="Сначала подключите базу данных.";return}
  out.textContent="Загружаем…";
- try{const r=await fetch(SUPABASE_URL+"/rest/v1/votes?select=women,men,film",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});if(!r.ok)throw Error(await r.text());const rows=await r.json();
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/votes?select=women,men,film",{headers:{"apikey":SUPABASE_ANON_KEY}});if(!r.ok)throw Error(await r.text());const rows=await r.json();
  const tally=k=>{let m={};rows.forEach(x=>m[x[k]]=(m[x[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`${esc(n)} — ${c}`).join("<br>")||"Пока нет голосов"};
  out.innerHTML=`Всего бюллетеней: ${rows.length}<br><br><b>Женский костюм</b><br>${tally("women")}<br><br><b>Мужской костюм</b><br>${tally("men")}<br><br><b>Лучший фильм</b><br>${tally("film")}`;
  }catch(e){out.textContent="Ошибка получения результатов. Проверьте настройки базы."}
