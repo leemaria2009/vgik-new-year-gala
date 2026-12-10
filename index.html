@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VGIK · And the Award Goes To</title>
+<meta name="theme-color" content="#100b0a">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+:root{--bg:#100b0a;--panel:#17100e;--gold:#c9a15b;--gold2:#ead5a5;--red:#681c24;--cream:#f1dfbd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#291412 0,#100b0a 45%,#080706 100%);color:var(--cream);font-family:'Cormorant Garamond',serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#c9a15b 4px,transparent 5px);mix-blend-mode:soft-light}
+.curtain{position:fixed;top:0;bottom:0;width:clamp(22px,8vw,100px);background:linear-gradient(90deg,#21090c,#681c24 35%,#330b10 70%,#160709);box-shadow:inset -7px 0 18px #080505;z-index:-1}.left{left:0}.right{right:0;transform:scaleX(-1)}
+main{max-width:760px;margin:auto;padding:32px 22px 54px}
+header{text-align:center;padding:24px 10px 28px;position:relative}
+.kicker{font:300 12px Montserrat,sans-serif;letter-spacing:.5em;color:var(--gold);margin:10px 0 20px}
+h1{font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.05em;margin:0;color:var(--gold2);font-size:clamp(46px,10vw,88px);text-shadow:0 2px 12px #000}
+h1 span{display:block;font-size:.55em;letter-spacing:.16em;margin:14px 0}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);margin:18px auto}.rule:before,.rule:after{content:"";height:1px;background:linear-gradient(90deg,transparent,var(--gold));width:30%}.rule:after{transform:scaleX(-1)}.star{font-size:22px}
+.intro{font-style:italic;font-size:22px;line-height:1.25;color:#d9b77a;max-width:600px;margin:20px auto}
+.section{border:1px solid var(--gold);outline:1px solid #6f4e27;outline-offset:5px;margin:26px 6px;padding:24px 20px 20px;position:relative;background:linear-gradient(145deg,#1a100eeb,#0d0908f2);clip-path:polygon(4% 0,96% 0,100% 5%,100% 95%,96% 100%,4% 100%,0 95%,0 5%)}
+.label{text-align:center;font:300 11px Montserrat,sans-serif;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+h2{text-align:center;font-size:clamp(28px,6vw,38px);font-weight:500;color:#dfb775;margin:8px 0 18px}
+.desc{text-align:center;font-size:17px;font-style:italic;color:#bfa476;margin:-8px 0 18px}
+.choice{display:flex;gap:12px;align-items:center;border:1px solid #8c632f;border-radius:10px;padding:12px 14px;margin:9px 0;background:#100b09;cursor:pointer;transition:.2s;font-size:19px}
+.choice:hover{background:#251713;border-color:var(--gold)}.choice input{appearance:none;width:18px;height:18px;border:1px solid var(--gold);border-radius:50%;flex:none}.choice input:checked{background:var(--gold);box-shadow:inset 0 0 0 4px #100b09}.choice:has(input:checked){border-color:#e3bd75;background:#281913}
+input[type=text]{width:100%;background:#100b09;border:1px solid #8c632f;color:var(--cream);border-radius:8px;padding:12px;font:16px Montserrat,sans-serif}
+button{display:block;margin:28px auto 14px;border:1px solid #e8c783;border-radius:40px;background:linear-gradient(110deg,#9d7138,#e4c17b,#a67a3d);color:#160e08;font:600 13px Montserrat,sans-serif;letter-spacing:.08em;padding:16px 34px;cursor:pointer;box-shadow:0 5px 25px #0008}button:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:wait}
+.status{text-align:center;color:#d9b77a;min-height:24px;font-size:18px}.foot{text-align:center;color:var(--gold);font:300 10px Montserrat,sans-serif;letter-spacing:.35em;margin-top:24px}
+.admin{max-width:700px;margin:22px auto;border-top:1px solid #49331e;padding-top:20px}.admin summary{color:#a88b5a;font:11px Montserrat,sans-serif;cursor:pointer;text-align:center}.admin input{margin-top:12px}.admin button{margin:10px auto}.results{font:14px Montserrat,sans-serif;color:#dfc999;line-height:1.8}
+small{font:11px Montserrat,sans-serif;color:#a68b62}
+@media(min-width:700px){main{padding-top:44px}.section{padding:30px 34px}}
+</style>
+</head>
+<body><div class="curtain left"></div><div class="curtain right"></div>
+<main>
+<header>
+<div class="rule"><span class="star">✦</span></div>
+<div class="kicker">V G I K · NEW YEAR GALA</div>
+<h1>And the <span>Award</span> Goes to…</h1>
+<div class="rule"><span class="star">✦</span></div>
+<p class="intro">Добро пожаловать на новогодний бал ВГИК.<br>Сегодня именно ваш голос определит победителей.</p>
+</header>
+<form id="voteForm">
+<section class="section"><div class="label">Costume Awards</div><h2>Лучший праздничный костюм</h2>
+<div class="desc">Выберите одного победителя в каждой категории.</div>
+<div class="label" style="letter-spacing:.2em;margin:15px 0 8px">Лучшая женская номинация</div>
+<div id="women"></div>
+<div class="label" style="letter-spacing:.2em;margin:18px 0 8px">Лучшая мужская номинация</div>
+<div id="men"></div>
+</section>
+<section class="section"><div class="label">Student Film Awards</div><h2>Лучший фильм</h2><div class="desc">Голосуем за лучшую работу студентов ВГИК.</div><div id="films"></div></section>
+<button id="submit" type="submit">ПРОГОЛОСОВАТЬ ✦</button><div id="status" class="status" role="status"></div>
+</form>
+<div class="rule"><span class="star">✦</span></div><div class="foot">VGIK · NEW YEAR GALA<br><br>ВАШ ГОЛОС ИМЕЕТ ЗНАЧЕНИЕ</div>
+<details class="admin"><summary>ОРГАНИЗАТОР · ПРОСМОТР РЕЗУЛЬТАТОВ</summary>
+<input type="text" id="adminKey" placeholder="Введите ключ организатора">
+<button type="button" id="resultsBtn">ПОКАЗАТЬ РЕЗУЛЬТАТЫ</button><div id="results" class="results"></div>
+</details>
+</main>
+<script>
+/* SETUP: paste Supabase project URL + anon key below; see README. */
+const SUPABASE_URL = "PASTE_SUPABASE_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_HERE";
+const ADMIN_KEY = "CHANGE_THIS_ADMIN_KEY";
+const options = {
+ women:["Участница 1","Участница 2","Участница 3"],
+ men:["Участник 1","Участник 2","Участник 3"],
+ films:["Фильм 1","Фильм 2","Фильм 3","Фильм 4"]
+};
+function draw(group,items){document.getElementById(group).innerHTML=items.map((v,i)=>`<label class="choice"><input required type="radio" name="${group}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+draw("women",options.women);draw("men",options.men);draw("films",options.films);
+const status=document.getElementById("status"),submit=document.getElementById("submit");
+function ready(){return SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.startsWith("PASTE")}
+document.getElementById("voteForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!ready()){status.textContent="Сайт пока не подключён к базе голосов. Настрой Supabase по README.";return}
+ const data={women:document.querySelector('input[name="women"]:checked')?.value,men:document.querySelector('input[name="men"]:checked')?.value,film:document.querySelector('input[name="films"]:checked')?.value};
+ if(!data.women||!data.men||!data.film){status.textContent="Пожалуйста, выберите вариант в каждом разделе.";return}
+ if(localStorage.getItem("vgik_vote_sent")){status.textContent="С этого устройства голос уже отправлен. Спасибо!";return}
+ submit.disabled=true;status.textContent="Ваш голос отправляется…";
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/votes",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error(await r.text());
+  localStorage.setItem("vgik_vote_sent","1");document.getElementById("voteForm").innerHTML='<div class="section" style="text-align:center"><div class="label">The ballot has been cast</div><h2>Ваш голос принят ✦</h2><p class="intro">Спасибо, что стали частью этой кинематографической ночи.</p></div>';
+ }catch(err){status.textContent="Не удалось отправить голос. Проверьте интернет и попробуйте снова.";submit.disabled=false;console.error(err)}
+});
+document.getElementById("resultsBtn").addEventListener("click",async()=>{
+ const out=document.getElementById("results");if(document.getElementById("adminKey").value!==ADMIN_KEY){out.textContent="Неверный ключ организатора.";return}
+ if(!ready()){out.textContent="Сначала подключите базу данных.";return}
+ out.textContent="Загружаем…";
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/votes?select=women,men,film",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});if(!r.ok)throw Error(await r.text());const rows=await r.json();
+ const tally=k=>{let m={};rows.forEach(x=>m[x[k]]=(m[x[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`${esc(n)} — ${c}`).join("<br>")||"Пока нет голосов"};
+ out.innerHTML=`Всего бюллетеней: ${rows.length}<br><br><b>Женский костюм</b><br>${tally("women")}<br><br><b>Мужской костюм</b><br>${tally("men")}<br><br><b>Лучший фильм</b><br>${tally("film")}`;
+ }catch(e){out.textContent="Ошибка получения результатов. Проверьте настройки базы."}
+});
+</script>
+</body></html>
